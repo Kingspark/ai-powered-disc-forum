@@ -34,7 +34,7 @@ export async function sendMail({ to, subject, html, text }) {
     const resendClient = getResendClient();
 
     const result = await resendClient.emails.send({
-      from: EMAIL_FROM || 'Evangadi Forum <onboarding@resend.dev>',
+      from: EMAIL_FROM || 'AI Enabled Discussion Forum <onboarding@resend.dev>',
       to,
       subject,
       html,
@@ -58,7 +58,7 @@ export async function sendMail({ to, subject, html, text }) {
  * Send a registration confirmation email.
  */
 export async function sendConfirmationEmail({ to, firstName, confirmationUrl, otp }) {
-  const subject = 'Confirm your Evangadi Forum account';
+  const subject = 'Confirm your AI Enabled Discussion Forum account';
 
   const otpBlock = otp
     ? `
@@ -86,7 +86,7 @@ export async function sendConfirmationEmail({ to, firstName, confirmationUrl, ot
               <tr>
                 <td style="background:#f97316;padding:28px 40px;">
                   <h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:-0.02em;">
-                    Evangadi Forum
+                    AI Enabled Discussion Forum
                   </h1>
                   <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">
                     Learn together. Ask with context.
@@ -101,7 +101,7 @@ export async function sendConfirmationEmail({ to, firstName, confirmationUrl, ot
                     Welcome, ${firstName}! 👋
                   </h2>
                   <p style="margin:0 0 24px;font-size:15px;color:#475569;line-height:1.65;">
-                    Your Evangadi Forum account was created successfully. Click the button below
+                    Your AI Enabled Discussion Forum account was created successfully. Click the button below
                     to confirm your email address and start posting.
                   </p>
 
@@ -133,7 +133,7 @@ export async function sendConfirmationEmail({ to, firstName, confirmationUrl, ot
               <tr>
                 <td style="padding:20px 40px;border-top:1px solid #e2e8f0;background:#f8fafc;">
                   <p style="margin:0;font-size:12px;color:#94a3b8;">
-                    © 2026 Evangadi Forum · For educational use only
+                    © 2026 AI Enabled Discussion Forum · For educational use only
                   </p>
                 </td>
               </tr>
@@ -152,7 +152,7 @@ export async function sendConfirmationEmail({ to, firstName, confirmationUrl, ot
  * Send a password reset email.
  */
 export async function sendPasswordResetEmail({ to, firstName, resetUrl, otp }) {
-  const subject = 'Reset your Evangadi Forum password';
+  const subject = 'Reset your AI Enabled Discussion Forum password';
 
   const otpBlock = otp
     ? `
@@ -178,7 +178,7 @@ export async function sendPasswordResetEmail({ to, firstName, resetUrl, otp }) {
             <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;max-width:100%;">
               <tr>
                 <td style="background:#f97316;padding:28px 40px;">
-                  <h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:700;">Evangadi Forum</h1>
+                  <h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:700;">AI Enabled Discussion Forum</h1>
                   <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">Learn together. Ask with context.</p>
                 </td>
               </tr>
@@ -218,7 +218,7 @@ export async function sendPasswordResetEmail({ to, firstName, resetUrl, otp }) {
               </tr>
               <tr>
                 <td style="padding:20px 40px;border-top:1px solid #e2e8f0;background:#f8fafc;">
-                  <p style="margin:0;font-size:12px;color:#94a3b8;">© 2026 Evangadi Forum · For educational use only</p>
+                  <p style="margin:0;font-size:12px;color:#94a3b8;">© 2026 AI Enabled Discussion Forum · For educational use only</p>
                 </td>
               </tr>
             </table>

@@ -94,7 +94,7 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
             <MessageSquare className={styles['sidebar__logo-icon']} size={20} />
           </div>
           <div className={styles.sidebar__brandCopy}>
-            <p className={styles.sidebar__title}>Evangadi Forum</p>
+            <p className={styles.sidebar__title}>AI Enabled Discussion Forum</p>
             <p className={styles.sidebar__tagline}>
               Learn together. Ask with context.
             </p>

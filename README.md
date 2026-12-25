@@ -1,4 +1,4 @@
-# AI-Powered Evangadi Forum
+# AI Enabled Discussion Forum
 
 A full-stack community forum with AI-powered features built on React + Vite (frontend), Express (backend), and MySQL. It combines a classic Q&A experience with semantic search, AI draft coaching, answer-fit scoring, automated content moderation, a community-trust reputation system, an admin moderation panel, a per-document RAG knowledge base, and an in-app changelog.
 
@@ -155,7 +155,7 @@ Copy `backend/.env.example` and fill in all **Required** values before starting 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `RESEND_API_KEY` | **Yes** (for email) | — | API key from [resend.com](https://resend.com). Without this, registration and password reset will still work but no emails will be delivered. |
-| `EMAIL_FROM` | No | — | Sender address shown in emails, e.g. `Evangadi Forum <noreply@yourdomain.com>`. Must be a verified domain in Resend for production delivery. |
+| `EMAIL_FROM` | No | — | Sender address shown in emails, e.g. `AI Enabled Discussion Forum <noreply@yourdomain.com>`. Must be a verified domain in Resend for production delivery. |
 | `FRONTEND_URL` | No | `http://localhost:5001` | Base URL prepended to email confirmation and password reset links. **Must be set in production** so links point to the live domain. |
 
 > **Resend sandbox mode:** In development, Resend restricts delivery to your own verified email address. Set `NODE_ENV` to anything other than `production` and the server will print confirmation/reset links to stdout so you can test without real email delivery.

@@ -129,13 +129,13 @@ export default function Landing() {
             type='button'
             className={styles.landing__brand}
             onClick={() => navigate('/')}
-            aria-label='Evangadi Forum home'
+            aria-label='AI Enabled Discussion Forum home'
           >
             <span className={styles.landing__brandMark} aria-hidden>
               <MessageSquare size={20} strokeWidth={2} />
             </span>
             <span className={styles.landing__brandText}>
-              <span className={styles.landing__brandName}>Evangadi Forum</span>
+              <span className={styles.landing__brandName}>AI Enabled Discussion Forum</span>
               <span className={styles.landing__brandLine}>
                 Learn together. Ask with context.
               </span>
@@ -595,7 +595,7 @@ export default function Landing() {
       <footer className={styles.landing__footer}>
         <div className={styles.landing__footerInner}>
           <div>
-            <p className={styles.landing__footerBrand}>Evangadi Forum</p>
+            <p className={styles.landing__footerBrand}>AI Enabled Discussion Forum</p>
             <p className={styles.landing__footerMeta}>
               © {new Date().getFullYear()} · Learner-led Q&A
             </p>

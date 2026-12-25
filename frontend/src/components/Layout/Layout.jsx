@@ -264,13 +264,13 @@ export default function Layout() {
         <footer className={styles.layout__footer}>
           <div className={styles['layout__footer-content']}>
             <div className={styles['layout__footer-branding']}>
-              <h4 className={styles['layout__footer-title']}>Evangadi Forum</h4>
+              <h4 className={styles['layout__footer-title']}>AI Enabled Discussion Forum</h4>
               <p className={styles['layout__footer-tagline']}>
                 A practice space for technical Q&A, peer feedback, and
                 AI-assisted search, built for Evangadi learners and mentors.
               </p>
               <p className={styles['layout__footer-copyright']}>
-                © 2026 Evangadi Forum. For educational use.
+                © 2026 AI Enabled Discussion Forum. For educational use.
               </p>
             </div>
             <nav className={styles['layout__footer-nav']}>

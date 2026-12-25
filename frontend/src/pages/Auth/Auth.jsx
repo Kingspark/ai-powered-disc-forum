@@ -407,7 +407,7 @@ export default function Auth() {
                 />
               </div>
               <div className={styles.auth__infoBrandCopy}>
-                <p className={styles.auth__infoTitle}>Evangadi Forum</p>
+                <p className={styles.auth__infoTitle}>AI Enabled Discussion Forum</p>
                 <p className={styles.auth__infoTagline}>
                   Learn together. Ask with context.
                 </p>

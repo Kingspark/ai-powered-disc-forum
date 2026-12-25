@@ -1,4 +1,4 @@
-# Master Task List: AI-Powered Evangadi Forum
+# Master Task List: AI Enabled Discussion Forum
 
 This document provides a consolidated, milestone-by-milestone breakdown of all frontend and backend tasks for the project, referencing the detailed documentation files.
 

@@ -1,5 +1,5 @@
 /**
- * Global design tokens and base styles for Evangadi Forum (frontend).
+ * Global design tokens and base styles for AI Enabled Discussion Forum (frontend).
  *
  * - Page-specific layout lives in `*.module.css` files next to each component.
  * - Shared “list empty / loading” patterns live in `src/styles/pageStates.module.css`.
