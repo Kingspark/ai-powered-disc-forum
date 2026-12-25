@@ -316,8 +316,8 @@ export default function Landing() {
               from peers. RAG goes further: it finds{' '}
               <em>evidence inside your own documents</em> (readings, rubrics,
               lab specs) and surfaces those snippets when you write or review an
-              answer. That keeps AI assistance on-policy for Evangadi-style
-              courses and reduces “confident but wrong” generic answers.
+              answer. That keeps AI assistance on-policy for course-style
+              guidance and reduces “confident but wrong” generic answers.
             </p>
             <div className={styles.landing__ragPipeline}>
               <div className={styles.landing__ragStep}>

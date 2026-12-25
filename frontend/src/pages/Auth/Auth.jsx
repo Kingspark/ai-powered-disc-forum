@@ -416,7 +416,7 @@ export default function Auth() {
             <p className={styles.auth__infoDescription}>
               Sign in to post technical questions, follow threads, and search
               the forum with both keyword and AI similarity modes, built for
-              Evangadi coursework and peer review.
+              coursework and peer review.
             </p>
           </header>
 
@@ -464,7 +464,7 @@ export default function Auth() {
                 ))}
               </div>
               <span className={styles.auth__infoBadge}>
-                Evangadi cohorts · weekly stand-ups · office-hour style help
+                Learner cohorts · weekly stand-ups · office-hour style help
               </span>
             </div>
           </div>

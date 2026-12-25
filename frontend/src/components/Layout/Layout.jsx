@@ -267,7 +267,7 @@ export default function Layout() {
               <h4 className={styles['layout__footer-title']}>AI Enabled Discussion Forum</h4>
               <p className={styles['layout__footer-tagline']}>
                 A practice space for technical Q&A, peer feedback, and
-                AI-assisted search, built for Evangadi learners and mentors.
+                AI-assisted search, built for learners and mentors.
               </p>
               <p className={styles['layout__footer-copyright']}>
                 © 2026 AI Enabled Discussion Forum. For educational use.
