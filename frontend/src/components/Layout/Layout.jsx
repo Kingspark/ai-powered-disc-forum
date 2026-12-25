@@ -15,7 +15,7 @@ import styles from './Layout.module.css';
  */
 export default function Layout() {
   const location = useLocation();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   /* ── Changelog / "What's New" state ── */
   const [releases, setReleases] = useState([]);      // releases shown in the modal

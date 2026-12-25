@@ -223,10 +223,10 @@ those calls to the backend.)
 
 ```bash
 cd ~/ai-powered-forum-project/backend
-pm2 start index.js --name evangadi-api
+pm2 start index.js --name ai-discussion-forum-api
 pm2 save                       # remember this process list
 pm2 startup                    # run the command it prints, to auto-start on reboot
-pm2 logs evangadi-api --lines 30   # confirm "Server running on http://localhost:5004"
+pm2 logs ai-discussion-forum-api --lines 30   # confirm "Server running on http://localhost:5004"
 ```
 
 If you see *"Database connection established"* and *"Server running"*, the backend is up.
@@ -311,7 +311,7 @@ cd ~/ai-powered-forum-project
 git pull
 npm run install:all                       # if deps changed
 cd frontend && npm run build && cd ..      # rebuild frontend
-pm2 restart evangadi-api                    # restart backend
+pm2 restart ai-discussion-forum-api                    # restart backend
 # new DB migrations? run them: mysql -u evangadi -p evangadi_forum < db/migrations/NNN_up.sql
 ```
 
@@ -319,7 +319,7 @@ pm2 restart evangadi-api                    # restart backend
 
 ## 13. Maintenance
 
-- **Logs:** `pm2 logs evangadi-api` · Nginx: `/var/log/nginx/error.log`
+- **Logs:** `pm2 logs ai-discussion-forum-api` · Nginx: `/var/log/nginx/error.log`
 - **DB backup (do this regularly / cron it):**
   ```bash
   mysqldump -u evangadi -p evangadi_forum > ~/backup-$(date +%F).sql
@@ -334,11 +334,11 @@ pm2 restart evangadi-api                    # restart backend
 
 | Symptom | Likely cause / fix |
 |---|---|
-| Backend won't start | `JWT_SECRET` missing, or DB creds wrong → `pm2 logs evangadi-api` |
+| Backend won't start | `JWT_SECRET` missing, or DB creds wrong → `pm2 logs ai-discussion-forum-api` |
 | "Unable to connect to server" in the UI | `FRONTEND_URL` doesn't match the site URL, or backend down |
 | "Something went wrong" right after login works elsewhere | token expired → expected, log in again (already returns 401 → re-login) |
 | 413 error on PDF upload | `client_max_body_size` missing/too small in Nginx |
-| 502 Bad Gateway | backend not running on 5004 → `pm2 restart evangadi-api` |
+| 502 Bad Gateway | backend not running on 5004 → `pm2 restart ai-discussion-forum-api` |
 | No emails | `RESEND_API_KEY` unset or sending domain not verified |
 | Gemini features fail | `GEMINI_API_KEY` invalid or no billing/quota |
 
