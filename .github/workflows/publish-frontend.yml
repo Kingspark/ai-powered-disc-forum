@@ -1,0 +1,54 @@
+# Builds the forum frontend and publishes only the built files to the `deploy`
+# branch of this repo. It has no server credentials: Hostinger pulls `deploy`
+# into public_html/disc-forum (disc-forum.antenehalemayehu.com).
+# Never connect this repo to public_html/ itself; that is the portfolio site.
+name: Publish frontend build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/publish-frontend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-frontend
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the build is complete
+        run: test -s dist/index.html && test -s dist/.htaccess && test -d dist/assets
+
+      - name: Publish frontend/dist to the deploy branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: deploy
+          folder: frontend/dist
+          single-commit: true

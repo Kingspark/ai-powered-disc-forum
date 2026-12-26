@@ -240,3 +240,17 @@ click (or auto-deploy if enabled).
 > Connect domain). Then one deploy updates frontend AND backend together, and the
 > separate static copy in `public_html` becomes obsolete. Set `FRONTEND_URL` to that
 > domain for CORS.
+
+---
+
+## Frontend auto-deploy for disc-forum.antenehalemayehu.com
+
+`.github/workflows/publish-frontend.yml` builds `frontend/` on each push to `main` and
+publishes the result to the `deploy` branch. In hPanel -> Git, connect this repo with:
+
+| Field | Value |
+|---|---|
+| **Branch** | `deploy` (never `main`, which is source code) |
+| **Deploy path** | `public_html/disc-forum` (never `public_html`, which is the portfolio) |
+
+This covers the frontend only. The backend runs as its own Node.js app.
