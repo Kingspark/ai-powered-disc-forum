@@ -251,6 +251,14 @@ publishes the result to the `deploy` branch. In hPanel -> Git, connect this repo
 | Field | Value |
 |---|---|
 | **Branch** | `deploy` (never `main`, which is source code) |
-| **Deploy path** | `public_html/disc-forum` (never `public_html`, which is the portfolio) |
+| **Deploy path** | `dis-forum` (the subdomain's Git page adds this to `public_html/disc-forum/`) |
 
-This covers the frontend only. The backend runs as its own Node.js app.
+Do not clear the path. `public_html/disc-forum/` also holds two files that are not in Git:
+`.htaccess`, which serves the site from `dis-forum/`, and `api/.htaccess`, which connects
+`/api` to the backend. A deploy straight into that folder can delete them and break sign-in.
+
+The backend runs from `~/forum-backend`, outside the web folders, with its settings in
+`~/forum-backend/.env`. Deploys do not update it.
+
+> **Never run `db/schema.sql` or `db/migrate.js` on a database that has data.** They drop
+> the existing tables first.

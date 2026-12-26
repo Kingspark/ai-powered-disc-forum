@@ -1,6 +1,6 @@
 # Builds the forum frontend and publishes only the built files to the `deploy`
 # branch of this repo. It has no server credentials: Hostinger pulls `deploy`
-# into public_html/disc-forum (disc-forum.antenehalemayehu.com).
+# into public_html/disc-forum/dis-forum (disc-forum.antenehalemayehu.com).
 # Never connect this repo to public_html/ itself; that is the portfolio site.
 name: Publish frontend build
 
