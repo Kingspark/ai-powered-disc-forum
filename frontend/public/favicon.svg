@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#f97316"/>
-  <text x="50" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="65" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AI Enabled Discussion Forum</title>
+  <rect width="64" height="64" rx="14" fill="#ea580c"/>
+  <!-- Speech bubble: discussion -->
+  <path fill="#fff" d="M18 9h28a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9H31L18.5 57.5V47H18a9 9 0 0 1-9-9V18a9 9 0 0 1 9-9z"/>
+  <!-- Sparkle: AI -->
+  <path fill="#ea580c" d="M32 12.5Q34.5 25.5 47.5 28Q34.5 30.5 32 43.5Q29.5 30.5 16.5 28Q29.5 25.5 32 12.5z"/>
 </svg>
