@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ShieldAlert } from "lucide-react";
 import MarkdownToolbar from "../../components/common/MarkdownToolbars/MarkdownToolbars.jsx";
 import { questionService } from "../../services/question/question.service.js";
 import styles from "./PostQuestion.module.css";
@@ -199,14 +200,9 @@ export default function PostQuestion() {
     };
 
     return (
-      <div className={styles.page}>
-        <div className={styles.pageHeader}>
-          <span className={styles.pageLabel}>Ask the cohort</span>
-          <h1 className={styles.pageTitle}>Publish to the forum</h1>
-        </div>
-
+      <div className={styles.reviewPage}>
         <div className={styles.reviewCard}>
-          <div className={styles.reviewIcon}>⚠</div>
+          <ShieldAlert size={36} className={styles.reviewIcon} aria-hidden />
           <h2 className={styles.reviewTitle}>Your question is under review</h2>
           <p className={styles.reviewSubtitle}>
             Our moderation system flagged this post before it could be published.
@@ -215,7 +211,7 @@ export default function PostQuestion() {
 
           {modCategory && (
             <div className={styles.reviewDetail}>
-              <span className={styles.reviewDetailLabel}>Flagged for</span>
+              <span>Flagged for</span>
               <span className={styles.reviewDetailValue}>
                 {CATEGORY_LABELS[modCategory] || modCategory}
               </span>
@@ -247,72 +243,7 @@ export default function PostQuestion() {
   /* ────────────────────────── Main form ──────────────────────── */
   return (
     <div className={styles.page}>
-      {/* Page header */}
-      <div className={styles.pageHeader}>
-        <span className={styles.pageLabel}>Ask the cohort</span>
-        <h1 className={styles.pageTitle}>Publish to the forum</h1>
-        <p className={styles.pageSubtitle}>
-          Public threads help the whole cohort. Write as if a classmate will
-          debug your issue tomorrow. They only know what you put on the page.
-        </p>
-      </div>
-
-      {/* Guidelines card */}
-      <div className={styles.guidelines}>
-        <h2 className={styles.guidelinesTitle}>
-          Write questions people can answer in one pass
-        </h2>
-        <p className={styles.guidelinesIntro}>
-          Mentors volunteer their time. Give them runnable context, expected vs
-          actual behavior, and a tight scope so they can reproduce the issue
-          without guessing your setup.
-        </p>
-
-        <div className={styles.guidelinesSection}>
-          <h3 className={styles.guidelinesSectionTitle}>
-            Checklist before you post
-          </h3>
-          <ul className={styles.guidelinesList}>
-            <li>
-              <strong>Title as a headline</strong> that states the symptom and
-              tech stack (e.g., "React 19: state resets after navigation").
-            </li>
-            <li>
-              <strong>Repro steps</strong> numbered, with environment (OS,
-              browser, Node version) when it matters.
-            </li>
-            <li>
-              <strong>Minimal code</strong> in fenced markdown blocks; trim
-              unrelated lines so readers scan faster.
-            </li>
-            <li>
-              <strong>Exact errors</strong> copied verbatim, including stack
-              trace snippets when debugging backend routes.
-            </li>
-          </ul>
-        </div>
-
-        <div className={styles.guidelinesSection}>
-          <h3 className={styles.guidelinesSectionTitle}>
-            Validation rules (enforced by the form)
-          </h3>
-          <ul className={styles.guidelinesList}>
-            <li>
-              <strong>Title length:</strong> Must be between 5 and 255
-              characters.
-            </li>
-            <li>
-              <strong>Body length:</strong> Must contain a minimum of 10
-              characters detailing your problem.
-            </li>
-            <li>
-              <strong>Single topic:</strong> Split unrelated bugs into separate
-              threads so search and embeddings stay precise.
-            </li>
-          </ul>
-        </div>
-      </div>
-
+      <div className={styles.formColumn}>
       {/* General error banner */}
       {error && (
         <div id="post-question-error" className={styles.errorBanner} role="alert">
@@ -415,10 +346,7 @@ export default function PostQuestion() {
           <label htmlFor="question-title" className={styles.fieldLabel}>
             Title
           </label>
-          <p className={styles.fieldHint}>
-            Be specific and imagine you&apos;re asking a question to another
-            person.
-          </p>
+          <p className={styles.fieldHint}>5 to 255 characters.</p>
           <input
             id="question-title"
             name="title"
@@ -440,11 +368,10 @@ export default function PostQuestion() {
         {/* Content field */}
         <div className={styles.field}>
           <label htmlFor="question-content" className={styles.fieldLabel}>
-            What are the details of your problem?
+            Details
           </label>
           <p className={styles.fieldHint}>
-            Introduce the problem and expand on what you put in the title.
-            Minimum 10 characters.
+            At least 10 characters.
           </p>
 
           <MarkdownToolbar
@@ -461,7 +388,7 @@ export default function PostQuestion() {
               name="content"
               ref={textareaRef}
               className={styles.contentTextarea}
-              placeholder="Include all the information someone would need to answer your question... Use Markdown like **bold**, _italic_, `code`, [link](url)"
+              placeholder="What happened, what you expected, and what you tried. Markdown works here."
               value={formData.content}
               onChange={handleChange}
               disabled={isSubmitting}
@@ -497,7 +424,7 @@ export default function PostQuestion() {
               )}
             </button>
             <span className={styles.aiCoachHint}>
-              Suggestions only. You still choose what to post.
+              You choose what to use.
             </span>
           </div>
 
@@ -550,14 +477,39 @@ export default function PostQuestion() {
                 Posting…
               </>
             ) : (
-              <>
-                Post Question
-                <span>↗</span>
-              </>
+              "Post question"
             )}
           </button>
         </div>
       </form>
+      </div>
+
+      <aside className={styles.guidelines} aria-labelledby="ask-guidelines">
+        <h2 id="ask-guidelines" className={styles.guidelinesTitle}>
+          Before you post
+        </h2>
+        <ul className={styles.guidelinesList}>
+          <li>
+            <strong>A title that says it.</strong> Name the symptom and the
+            stack, like “React 19: state resets after navigation”.
+          </li>
+          <li>
+            <strong>Steps to reproduce.</strong> Number them, and add your
+            system, browser or Node version when it matters.
+          </li>
+          <li>
+            <strong>A little code.</strong> Put it in a code block and leave out
+            what isn’t related.
+          </li>
+          <li>
+            <strong>The exact error.</strong> Copy it word for word.
+          </li>
+          <li>
+            <strong>One topic.</strong> Give an unrelated problem its own
+            thread, so others can find it.
+          </li>
+        </ul>
+      </aside>
     </div>
   );
 }

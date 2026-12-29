@@ -90,7 +90,7 @@ export default function Navbar({
         </button>
       )}
       <div className={styles.navbar__titleBlock}>
-        <h2 className={styles.navbar__pageTitle}>{title}</h2>
+        <h1 className={styles.navbar__pageTitle}>{title}</h1>
         {subtitle ? (
           <p className={styles.navbar__pageSubtitle}>{subtitle}</p>
         ) : null}
@@ -110,7 +110,7 @@ export default function Navbar({
           type='text'
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
-          placeholder='Search questions by keyword…'
+          placeholder='Search questions'
           className={styles['navbar__search-input']}
           aria-label='Search questions by keyword'
         />
@@ -122,7 +122,7 @@ export default function Navbar({
             title='Use AI Semantic Search'
           >
             <Sparkles size={14} />
-            <span className={styles['navbar__semantic-text']}>AI Search</span>
+            <span>AI Search</span>
           </button>
         )}
       </form>}

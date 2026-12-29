@@ -199,19 +199,13 @@ export default function Dashboard() {
   const clearSearch = () => setSearchParams(new URLSearchParams());
 
   return (
-    <div
-      className={`${styles.dashboard} ${
-        isCompactSearchActive ? styles['dashboard--aiSearch'] : ''
-      }`}
-    >
+    <div className={styles.dashboard}>
       {!isSearchActive && (
       <section className={styles.dashboard__homeCard}>
-        <header className={styles.dashboard__intro}>
-          <p className={styles.dashboard__eyebrow}>Forum home</p>
+        <header>
           <h2 className={styles.dashboard__welcome}>{welcomeLine}</h2>
           <p className={styles.dashboard__subtitle}>
-            Start a topic, revisit your own threads, or skim the live feed.
-            Search above works from any page once you are back on Home.
+            Start a topic, go back to your own, or read the latest.
           </p>
         </header>
 
@@ -222,11 +216,11 @@ export default function Dashboard() {
             onClick={() => navigate('/questions/ask')}
           >
             <span className={styles.dashboard__quickIcon}>
-              <Edit3 size={20} aria-hidden />
+              <Edit3 size={22} aria-hidden />
             </span>
             <span>
               <strong>New question</strong>
-              <small>Share context, errors, and what you already tried</small>
+              <small>Say what happened and what you tried</small>
             </span>
           </button>
 
@@ -236,11 +230,11 @@ export default function Dashboard() {
             onClick={() => navigate('/my-questions')}
           >
             <span className={styles.dashboard__quickIcon}>
-              <MessageSquareText size={20} aria-hidden />
+              <MessageSquareText size={22} aria-hidden />
             </span>
             <span>
               <strong>Your topics</strong>
-              <small>Filtered list of threads you authored</small>
+              <small>Every thread you started</small>
             </span>
           </button>
 
@@ -250,39 +244,34 @@ export default function Dashboard() {
             onClick={() => navigate('/rag-documents')}
           >
             <span className={styles.dashboard__quickIcon}>
-              <BookOpen size={20} aria-hidden />
+              <BookOpen size={22} aria-hidden />
             </span>
             <span>
               <strong>Knowledge base</strong>
-              <small>Course library, uploads, and retrieval-backed context</small>
+              <small>Ask questions of your own PDFs</small>
             </span>
           </button>
         </div>
 
-        <p className={styles.dashboard__statIntro}>
-          Figures below describe the newest threads in this feed.
-        </p>
-
         <div className={styles.dashboard__stats}>
           {stats.map(stat => (
             <article className={styles.dashboard__stat} key={stat.label}>
-              <span>{stat.label}</span>
               <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
             </article>
           ))}
+          <p className={styles.dashboard__statIntro}>in the feed below</p>
         </div>
       </section>
       )}
 
       <section
-        className={`${styles.dashboard__feedCard} ${
-          isCompactSearchActive ? styles['dashboard__feedCard--aiSearch'] : ''
-        }`}
+        className={styles.dashboard__feedCard}
       >
         <header className={styles.dashboard__feedHeader}>
           <div>
             <h3>Discussion feed</h3>
-            <p>Your threads use a slim left accent in this list.</p>
+            <p>A red dot marks your own threads.</p>
           </div>
           <button
             type='button'
@@ -332,7 +321,7 @@ export default function Dashboard() {
 
         {isAiSearchActive && semanticFallback && (
           <div className={styles.fallbackNotice}>
-            No exact matches found based on the Threshold — showing keyword results instead.
+            No close match by meaning, so these are keyword results.
           </div>
         )}
 
@@ -373,7 +362,7 @@ export default function Dashboard() {
               <li key={question.id}>
                 <article
                   className={`${styles.dashboard__thread} ${
-                    isOwnThread(question) ? styles.userOwnedAccentBorderCard : ''
+                    isOwnThread(question) ? styles['dashboard__thread--own'] : ''
                   }`}
                   onClick={() => navigate(`/questions/${question.questionHash}`)}
                   onKeyDown={event => {
@@ -393,7 +382,9 @@ export default function Dashboard() {
                     <p>{previewFor(question)}</p>
                     <div className={styles.dashboard__threadMeta}>
                       <span className={styles.topicTag}>{topicFor(question)}</span>
-                      <span>{question.answerCount ?? 0} replies</span>
+                      <span>
+                        {question.answerCount ?? 0} {Number(question.answerCount) === 1 ? 'reply' : 'replies'}
+                      </span>
                       <span>{timeAgo(question.createdAt)}</span>
                       {isCompactSearchActive && authorNameFor(question) && (
                         <span>by {authorNameFor(question)}</span>

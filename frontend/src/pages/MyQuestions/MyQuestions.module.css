@@ -1,127 +1,91 @@
+/* Your topics: the signed-in person's own threads. */
+
 .myQuestions {
   display: grid;
-  gap: var(--spacing-lg);
+  gap: 1.25rem;
 }
 
-.heroCard,
-.contentCard {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-  padding: var(--spacing-2xl);
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.heroCard {
-  display: grid;
-  gap: var(--spacing-md);
-}
-
-.heroCard__label {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary);
-  font-weight: var(--font-semibold);
-}
-
-.heroCard__title {
-  margin: 0;
-  font-size: 2rem;
-  line-height: 1.1;
-}
-
-.heroCard__description {
+.toolbar__count {
   color: var(--text-secondary);
-  max-width: 42rem;
 }
 
-.heroCard__button {
-  justify-self: start;
+.toolbar__button {
   display: inline-flex;
   align-items: center;
-  padding: 0.9rem 1.25rem;
-  border-radius: var(--radius-lg);
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.375rem;
   background-color: var(--primary);
+  border-radius: var(--radius-full);
   color: var(--text-inverse);
+  font-weight: var(--font-bold);
   text-decoration: none;
-  font-weight: var(--font-semibold);
+  white-space: nowrap;
   transition: background-color var(--transition-fast);
 }
 
-.heroCard__button:hover,
-.heroCard__button:focus-visible {
+.toolbar__button:hover {
   background-color: var(--primary-hover);
 }
 
-.questionList {
-  display: grid;
-  gap: var(--spacing-lg);
+.contentCard {
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
 }
 
 .questionCard {
-  display: flex;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-  background-color: var(--surface);
-}
-
-.questionCard:hover,
-.questionCard:focus-visible {
-  transform: translateY(-1px);
-  border-color: var(--primary-light);
-  box-shadow: var(--shadow-sm);
-}
-
-.questionCard__accent {
-  width: 0.5rem;
-  background-color: var(--primary);
-}
-
-.questionCard__body {
-  padding: var(--spacing-lg);
-  flex: 1;
   display: grid;
-  gap: var(--spacing-sm);
+  gap: 0.5rem;
+  padding: 1.5rem 2rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
 }
 
-.questionCard__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
+.questionCard + .questionCard {
+  border-top: 1px solid var(--border);
+}
+
+.questionCard:hover {
+  background-color: var(--surface-hover);
+}
+
+.questionCard:focus-visible {
+  outline-offset: -3px;
 }
 
 .questionCard__title {
-  margin: 0;
   font-size: 1.125rem;
-}
-
-.questionCard__tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-full);
-  background-color: var(--primary-light);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: var(--font-semibold);
+  font-weight: var(--font-bold);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .questionCard__meta {
-  margin: 0;
+  max-width: 48rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .questionCard__footer {
   display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  color: var(--text-placeholder);
-  font-size: 0.875rem;
+  gap: 1rem;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 768px) {
+  .questionCard {
+    padding: 1.125rem;
+  }
 }

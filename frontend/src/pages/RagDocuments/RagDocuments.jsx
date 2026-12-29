@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState, useRef } from "react";
 
-import { FileText } from "lucide-react";
+import { FileText, MessageSquare, Search, Trash2 } from "lucide-react";
 
 import styles from "./RagDocuments.module.css";
 
@@ -187,7 +187,7 @@ function DocumentWorkspace({ documentId, title, byteSize }) {
   };
 
   return (
-    <div className={styles.docContainer}>
+    <div>
       <div className={styles.docHeader}>
         <h3 className={styles.docTitle}>{title || `Document ${documentId}`}</h3>
 
@@ -216,21 +216,18 @@ function DocumentWorkspace({ documentId, title, byteSize }) {
 
         <div className={styles.toolsArea}>
           <section className={styles.section}>
-            <h4 className={styles.sectionTitle}>Semantic search</h4>
+            <h4 className={styles.sectionTitle}>Search this document</h4>
 
             <p className={styles.small}>
-              Finds passages by meaning (embeddings), not only exact keywords.
+              Finds passages by meaning, not only by exact words.
             </p>
-
-            <label className={styles.inputLabel} htmlFor="rag-search-input">
-              Search query
-            </label>
 
             <div className={styles.searchRow}>
               <input
                 id="rag-search-input"
+                aria-label="Search this document"
                 className={styles.searchInput}
-                placeholder="Describe the topic or phrase you are looking for"
+                placeholder="A topic or phrase"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -242,32 +239,7 @@ function DocumentWorkspace({ documentId, title, byteSize }) {
               onClick={handleSearch}
               disabled={searchLoading || !searchQuery.trim()}
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M21 21l-4.35-4.35"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Search size={16} aria-hidden />
 
               {searchLoading ? "Searching..." : "Search"}
             </button>
@@ -308,24 +280,19 @@ function DocumentWorkspace({ documentId, title, byteSize }) {
           </section>
 
           <section className={styles.section}>
-            <h4 className={styles.sectionTitle}>Ask with AI</h4>
+            <h4 className={styles.sectionTitle}>Ask a question</h4>
 
             <p className={styles.small}>
-              Answers use only retrieved excerpts from this PDF, with citations
-              where possible. When the document includes code, the reply may
-              show it in formatted blocks you can copy.
+              Answers come only from this PDF, and cite the passages they used.
             </p>
-
-            <label className={styles.inputLabel} htmlFor="rag-ask-input">
-              Question
-            </label>
 
             <div className={styles.queryBox}>
               <div className={styles.queryField}>
                 <textarea
                   id="rag-ask-input"
+                  aria-label="Your question"
                   className={styles.queryInput}
-                  placeholder="Ask a clear question in plain language. If the document does not cover it, the model should say so."
+                  placeholder="What would you like to know?"
                   value={askQuery}
                   onChange={(e) => setAskQuery(e.target.value)}
                 />
@@ -336,22 +303,7 @@ function DocumentWorkspace({ documentId, title, byteSize }) {
                   onClick={handleAskQuery}
                   disabled={askLoading || !askQuery.trim()}
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <MessageSquare size={16} aria-hidden />
 
                   {askLoading ? "Asking..." : "Ask"}
                 </button>
@@ -649,28 +601,17 @@ export default function RagDocuments() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <h2>Private PDF library</h2>
-
-        <p className={styles.lead}>
-          Upload study or reference PDFs to your own workspace. Each file is
-          indexed for semantic search and optional AI answers that cite that
-          document only. File size limits apply on the server; other users never
-          see your uploads.
-        </p>
-      </header>
-
       {docsError && <div className={styles.topError}>{docsError}</div>}
 
       <div className={styles.columns}>
         {/* LEFT COLUMN: UPLOAD & LIST */}
 
-        <aside className={styles.left}>
+        <aside className={styles.left} aria-label="Library">
           <div className={styles.uploadCard}>
-            <p className={styles.uploadLabel}>Library</p>
+            <h2 className={styles.uploadLabel}>Add a PDF</h2>
 
             <p className={styles.uploadHint}>
-              Add PDFs here. Processing runs once per upload.
+              Only you can see what you upload.
             </p>
 
             <div className={styles.uploadControls}>
@@ -786,7 +727,7 @@ export default function RagDocuments() {
                       <span
                         className={`${styles.listBadge} ${styles[`badge${doc.status}`]}`}
                       >
-                        {doc.status?.toUpperCase()}
+                        {doc.status}
                       </span>
                     </button>
 
@@ -797,7 +738,7 @@ export default function RagDocuments() {
                       aria-label={`Delete ${doc.title || `document ${doc.documentId}`}`}
                       title="Delete"
                     >
-                      🗑️
+                      <Trash2 size={18} aria-hidden />
                     </button>
                   </li>
                 ))}
@@ -808,12 +749,11 @@ export default function RagDocuments() {
 
         {/* RIGHT COLUMN: DOCUMENT VIEW */}
 
-        <main className={styles.right}>
+        <section className={styles.right} aria-label="Document">
           {!selected ? (
             <div className={styles.placeholderMsg}>
-              Choose a document from the library to open the reader, run
-              semantic search over its text, and ask questions with AI-assisted
-              answers grounded in that file.
+              Choose a document to read it, search it by meaning, or ask it a
+              question.
             </div>
           ) : selected.status === "processing" ? (
             <div className={styles.readerBox}>
@@ -824,7 +764,7 @@ export default function RagDocuments() {
             </div>
           ) : selected.status === "failed" ? (
             <div className={styles.failedMsg}>
-              <p>❌ Processing failed</p>
+              <p>Processing failed</p>
 
               <p className={styles.small}>
                 {selected.errorMessage || "Unknown error"}
@@ -842,7 +782,7 @@ export default function RagDocuments() {
               byteSize={selected.byteSize}
             />
           )}
-        </main>
+        </section>
       </div>
     </div>
   );

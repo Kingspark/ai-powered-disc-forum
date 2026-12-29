@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, MessageSquare, FileText, Trophy, Settings, X, Plus, Menu, Pin, PinOff, LogOut } from 'lucide-react';
+import BrandMark from '../Brand/BrandMark.jsx';
 import { useAuth } from '../../contexts/AuthContext';
 import styles from './Sidebar.module.css';
 
@@ -8,8 +9,8 @@ const roleLabel = (role) => ROLE_LABELS[role] ?? 'Learner';
 
 const BASE_NAV_ITEMS = [
   { icon: LayoutDashboard, label: 'Home',           path: '/dashboard' },
-  { icon: MessageSquare,   label: 'Your Topics',    path: '/my-questions' },
-  { icon: FileText,        label: 'Knowledge Base', path: '/rag-documents' },
+  { icon: MessageSquare,   label: 'Your topics',    path: '/my-questions' },
+  { icon: FileText,        label: 'Knowledge base', path: '/rag-documents' },
   { icon: Trophy,          label: 'Leaderboard',    path: '/leaderboard' },
 ];
 
@@ -80,7 +81,7 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
         <div
           className={styles.sidebar__branding}
           onClick={() => navigate('/')}
-          title='Go to Home'
+          title='Front page'
           role='button'
           tabIndex={0}
           onKeyDown={e => {
@@ -91,46 +92,31 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
           }}
         >
           <div className={styles.sidebar__logo} aria-hidden>
-            <MessageSquare className={styles['sidebar__logo-icon']} size={20} />
+            <BrandMark size={32} />
           </div>
           <div className={styles.sidebar__brandCopy}>
             <p className={styles.sidebar__title}>AI Enabled Discussion Forum</p>
-            <p className={styles.sidebar__tagline}>
-              Learn together. Ask with context.
-            </p>
           </div>
         </div>
       </div>
 
       <nav className={styles.sidebar__nav} aria-label='Main navigation'>
-        <p className={styles.sidebar__navLabel}>Navigate</p>
         {navItems.map(item => (
-          <div key={item.path} className={styles['sidebar__nav-item-wrapper']}>
-            <NavLink
-              to={item.path}
-              className={({ isActive }) =>
-                `${styles.sidebar__link} ${
-                  isActive
-                    ? styles['sidebar__link--active']
-                    : styles['sidebar__link--inactive']
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <item.icon
-                    size={18}
-                    className={`${styles.sidebar__icon} ${
-                      isActive
-                        ? styles['sidebar__icon--active']
-                        : styles['sidebar__icon--inactive']
-                    }`}
-                  />
-                  <span>{item.label}</span>
-                </>
-              )}
-            </NavLink>
-          </div>
+          <NavLink
+            key={item.path}
+            title={collapsed ? item.label : undefined}
+            to={item.path}
+            className={({ isActive }) =>
+              `${styles.sidebar__link} ${
+                isActive
+                  ? styles['sidebar__link--active']
+                  : styles['sidebar__link--inactive']
+              }`
+            }
+          >
+            <item.icon size={20} className={styles.sidebar__icon} aria-hidden />
+            <span>{item.label}</span>
+          </NavLink>
         ))}
       </nav>
 
@@ -139,26 +125,26 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
           type='button'
           onClick={() => navigate('/questions/ask')}
           className={styles.sidebar__button}
-          title='New Question'
+          title='New question'
+          aria-label='New question'
         >
           <Plus size={18} className={styles.sidebar__buttonIcon} />
-          <span className={styles.sidebar__buttonText}>New Question</span>
+          <span className={styles.sidebar__buttonText}>New question</span>
         </button>
 
         <div className={styles.sidebar__user}>
           <div className={styles.sidebar__profile}>
             <div className={styles.sidebar__avatar}>
-              <img
-                src={
-                  user?.avatar ||
-                  `https://ui-avatars.com/api/?name=${
-                    user?.firstName || 'User'
-                  }+${user?.lastName || ''}&background=random`
-                }
-                alt={`${user?.firstName} ${user?.lastName}`}
-                className={styles['sidebar__avatar-image']}
-                referrerPolicy='no-referrer'
-              />
+              {user?.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt=''
+                  className={styles['sidebar__avatar-image']}
+                  referrerPolicy='no-referrer'
+                />
+              ) : (
+                `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`
+              )}
             </div>
             <div className={styles.sidebar__info}>
               <p className={styles.sidebar__name}>
@@ -176,7 +162,6 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
             aria-label='Sign out'
           >
             <LogOut size={18} className={styles.sidebar__logoutIcon} />
-            <span className={styles.sidebar__logoutText}>Sign out</span>
           </button>
         </div>
       </div>

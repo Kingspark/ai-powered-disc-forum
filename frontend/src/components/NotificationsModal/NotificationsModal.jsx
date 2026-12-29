@@ -5,14 +5,14 @@ import noticeStyles from '../AnswerNotice/AnswerNotice.module.css';
 import modStyles from './NotificationsModal.module.css';
 
 const DECISION_LABELS = {
-  pending:  { text: 'Under review', color: '#92400e', bg: '#fef9c3' },
-  approved: { text: 'Approved',      color: '#15803d', bg: '#dcfce7' },
-  removed:  { text: 'Removed',       color: '#991b1b', bg: '#fee2e2' },
+  pending:  { text: 'Under review', color: '#7a4b00', bg: 'var(--warning-light)' },
+  approved: { text: 'Approved',      color: '#0a5c40', bg: 'var(--success-light)' },
+  removed:  { text: 'Removed',       color: 'var(--error)', bg: 'var(--error-light)' },
 };
 const STATUS_LABELS = {
-  limited: { text: 'Your posting is limited pending review.',   color: '#92400e', bg: '#fef9c3' },
-  blocked: { text: 'Your account is temporarily blocked.',      color: '#991b1b', bg: '#fee2e2' },
-  removed: { text: 'Your account has been removed.',            color: '#991b1b', bg: '#fee2e2' },
+  limited: { text: 'Your posting is limited pending review.',   color: '#7a4b00', bg: 'var(--warning-light)' },
+  blocked: { text: 'Your account is temporarily blocked.',      color: 'var(--error)', bg: 'var(--error-light)' },
+  removed: { text: 'Your account has been removed.',            color: 'var(--error)', bg: 'var(--error-light)' },
 };
 
 /**
@@ -135,7 +135,6 @@ export default function NotificationsModal({ items = [], moderation = { data: []
                     onClick={onClose}
                   >
                     <span className={noticeStyles.notice__question}>
-                      {item.type === 'vote' ? '👍 ' : ''}
                       {item.questionTitle}
                     </span>
                     <span className={noticeStyles.notice__answer}>

@@ -11,72 +11,75 @@
  *   should use them; otherwise keep styles local to the page module.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Gloock (headlines) and Figtree (text) are loaded in index.html. */
 
 :root {
-  /* Primary colors (Orange-based) */
-  --primary: #f97316; /* Tailwind Orange-500 */
-  --primary-hover: #ea580c; /* Tailwind Orange-600 */
-  --primary-light: #ffedd5; /* Tailwind Orange-100 */
-  --primary-dark: #c2410c; /* Tailwind Orange-700 */
-  --primary-container: #ea580c; /* Tailwind Orange-600 */
+  /* Brand: ink on lilac, with one vermilion accent.
+     --primary is the ink used for buttons and strong controls. --accent is the
+     red dot: use it for one small thing at a time, never for body text.
+     --accent-text is the darker red that stays readable as text on white. */
+  --lilac: #d8d0f4;
+  --primary: #17102e;
+  --primary-hover: #2c2350;
+  --primary-light: #ece6fb;
+  --primary-dark: #17102e;
+  --primary-container: #2c2350;
+  --accent: #ff4a1c;
+  --accent-text: #b8300a;
 
   /* Secondary colors */
-  --secondary: #475569; /* Slate-600 */
-  --secondary-hover: #334155; /* Slate-700 */
+  --secondary: #4a4166;
+  --secondary-hover: #2c2350;
 
   /* Tertiary colors */
-  --tertiary: #0f172a; /* Slate-900 */
-  --tertiary-container: #1e293b; /* Slate-800 */
+  --tertiary: #17102e;
+  --tertiary-container: #2c2350;
 
   /* Surface colors */
   --surface: #ffffff;
-  --surface-hover: #f8fafc;
-  --surface-container-low: #f1f5f9;
-  --surface-container-high: #e2e8f0;
-  --surface-container-highest: #cbd5e1;
+  --surface-hover: #f8f6fe;
+  --surface-container-low: #f3effe;
+  --surface-container-high: #e6dff8;
+  --surface-container-highest: #d8d0f4;
 
   /* Text colors */
-  --text-primary: #0f172a; /* Slate-900 */
-  --text-secondary: #334155; /* Slate-700 (darkened for better contrast) */
-  --text-tertiary: #475569; /* Slate-600 (darkened for better contrast) */
-  --text-placeholder: #94a3b8; /* Slate-400 (dimmed for placeholders) */
+  --text-primary: #17102e;
+  --text-secondary: #40375c;
+  --text-tertiary: #5f5678;
+  --text-placeholder: #6f6789;
   --text-inverse: #ffffff;
 
   /* Border colors */
-  --border: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --border-focus: #f97316;
+  --border: #ded6f2;
+  --border-hover: #b7a9de;
+  --border-focus: #17102e;
 
   /* Status colors */
-  --success: #10b981;
-  --success-light: #d1fae5;
-  --warning: #f59e0b;
-  --warning-light: #fef3c7;
-  --error: #ef4444;
-  --error-light: #fee2e2;
-  --info: #3b82f6;
-  --info-light: #dbeafe;
+  --success: #0f7a55;
+  --success-light: #dcf5ea;
+  --warning: #b97400;
+  --warning-light: #fdf1d3;
+  --error: #b3261e;
+  --error-light: #fde8e6;
+  --info: #3a4fb8;
+  --info-light: #e3e7fb;
 
   /* Background colors */
-  --background: #f8fafc;
-  --background-secondary: #f1f5f9;
+  --background: #f3effe;
+  --background-secondary: #ece6fb;
 
-  /* Shadow values */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-focus: 0 0 0 3px rgba(249, 115, 22, 0.2);
+  /* Shadow values: cards sit flat, only things that float get a shadow. */
+  --shadow-sm: none;
+  --shadow-md: 0 6px 20px rgba(23, 16, 46, 0.08);
+  --shadow-lg: 0 14px 34px rgba(23, 16, 46, 0.14);
+  --shadow-xl: 0 24px 60px rgba(23, 16, 46, 0.24);
+  --shadow-focus: 0 0 0 3px var(--accent);
 
   /* Border radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
   --radius-full: 9999px;
 
   /* Spacing scale */
@@ -88,22 +91,23 @@
   --spacing-2xl: 3rem;
   --spacing-3xl: 4rem;
 
-  /* Font stack */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Font stacks */
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Gloock', 'Playfair Display', Georgia, serif;
 
   /* Font sizes */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.125rem;
+  --text-4xl: 2.75rem;
 
   /* Font weights */
-  --font-light: 300;
+  --font-light: 400;
   --font-normal: 400;
   --font-medium: 500;
   --font-semibold: 600;
@@ -115,13 +119,13 @@
   --transition-slow: 300ms ease-in-out;
 
   /* App shell: sidebar width and shared horizontal rhythm. */
-  --app-sidebar-width: 17rem;
+  --app-sidebar-width: 16rem;
   /* Primary content column (Layout main + footer + marketing sections aligned to app). */
-  --app-content-max: 80rem;
+  --app-content-max: 76rem;
   /* Marketing / explainer columns (auth info panel, success messages). */
   --app-prose-max: 32rem;
   /* Narrow forms (auth sign-in card). */
-  --app-form-max: 28rem;
+  --app-form-max: 26rem;
 }
 
 /* Global Resets */
@@ -146,17 +150,22 @@ body {
   background-color: var(--background);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* Gloock has one weight; never let the browser fake a bold one. */
+  font-synthesis-weight: none;
   -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-  color: var(--primary);
-  text-decoration: none;
-  transition: color var(--transition-fast);
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
-a:hover {
-  color: var(--primary-hover);
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 button {
@@ -170,22 +179,10 @@ select {
   font-family: inherit;
 }
 
-input::-webkit-input-placeholder,
-textarea::-webkit-input-placeholder {
-  color: var(--text-placeholder);
-  opacity: 0.4;
-}
-
-input:-ms-input-placeholder,
-textarea:-ms-input-placeholder {
-  color: var(--text-placeholder);
-  opacity: 0.4;
-}
-
 input::placeholder,
 textarea::placeholder {
   color: var(--text-placeholder);
-  opacity: 0.4; /* Reduced opacity for more dim, gray appearance */
+  opacity: 1;
 }
 
 /* Global Focus Styles for Inputs and Textareas */
@@ -206,7 +203,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--text-primary);
+  color: inherit;
   font-weight: var(--font-semibold);
   line-height: 1.2;
 }
@@ -228,4 +225,18 @@ h5 {
 }
 h6 {
   font-size: var(--text-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

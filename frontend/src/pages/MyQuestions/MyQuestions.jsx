@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { questionService } from '../../services/question/question.service.js';
 import styles from './MyQuestions.module.css';
@@ -33,17 +34,17 @@ export default function MyQuestions() {
 
   return (
     <div className={styles.myQuestions}>
-      <section className={styles.heroCard}>
-        <div className={styles.heroCard__label}>YOUR WORKSPACE</div>
-        <h1 className={styles.heroCard__title}>Your topics</h1>
-        <p className={styles.heroCard__description}>
-          Only questions you created. Open one to read answers or add follow-ups.
-          Rows use the same left accent as your threads on Home.
+      <div className={styles.toolbar}>
+        <p className={styles.toolbar__count}>
+          {!isLoading && !error && questions.length > 0
+            ? `${questions.length} ${questions.length === 1 ? 'question' : 'questions'}`
+            : ''}
         </p>
-        <Link className={styles.heroCard__button} to='/questions/ask'>
-          + New question
+        <Link className={styles.toolbar__button} to='/questions/ask'>
+          <Plus size={18} aria-hidden />
+          New question
         </Link>
-      </section>
+      </div>
 
       <section className={styles.contentCard}>
         {isLoading ? (
@@ -56,35 +57,30 @@ export default function MyQuestions() {
           </div>
         ) : questions.length === 0 ? (
           <div className={`${ui.pageStates__message} ${ui['pageStates__message--empty']}`}>
-            You have not asked any questions yet. Use Ask a Question in the sidebar to
-            start.
+            You have not asked a question yet.
           </div>
         ) : (
-          <div className={styles.questionList}>
+          <div>
             {questions.map(question => (
               <Link
                 key={question.question_hash || question.questionId || question.id}
                 to={`/questions/${question.questionHash || question.question_hash || question.questionId || question.id}`}
                 className={styles.questionCard}
               >
-                <div className={styles.questionCard__accent} aria-hidden='true' />
-                <div className={styles.questionCard__body}>
-                  <div className={styles.questionCard__header}>
-                    <h2 className={styles.questionCard__title}>{question.title}</h2>
-                    <span className={styles.questionCard__tag}>YOURS</span>
-                  </div>
-                  <p className={styles.questionCard__meta}>
-                    {question.content?.slice(0, 140)}
-                    {question.content?.length > 140 ? '…' : ''}
-                  </p>
-                  <div className={styles.questionCard__footer}>
-                    <span>
-                      {question.createdAt
-                        ? new Date(question.createdAt).toLocaleDateString()
-                        : 'Created by you'}
-                    </span>
-                    <span>{question.answerCount ?? 0} replies</span>
-                  </div>
+                <h2 className={styles.questionCard__title}>{question.title}</h2>
+                <p className={styles.questionCard__meta}>
+                  {question.content?.slice(0, 140)}
+                  {question.content?.length > 140 ? '…' : ''}
+                </p>
+                <div className={styles.questionCard__footer}>
+                  <span>
+                    {question.createdAt
+                      ? new Date(question.createdAt).toLocaleDateString()
+                      : 'Created by you'}
+                  </span>
+                  <span>
+                        {question.answerCount ?? 0} {Number(question.answerCount) === 1 ? 'reply' : 'replies'}
+                      </span>
                 </div>
               </Link>
             ))}

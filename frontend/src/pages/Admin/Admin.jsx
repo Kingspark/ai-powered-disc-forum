@@ -84,7 +84,7 @@ function EscalationTooltip() {
             </tbody>
           </table>
           <p className={styles.escalationNote}>
-            <strong>Escalate</strong> manually advances the user one incident level — use when AI scoring underestimates severity.
+            <strong>Escalate</strong> manually advances the user one incident level. Use it when AI scoring underestimates severity.
           </p>
         </div>
       )}
@@ -133,7 +133,7 @@ function MetricsTab({ refreshKey = 0 }) {
   return (
     <div className={styles.tabContent}>
       <section className={styles.metricsSection}>
-        <h3 className={styles.metricsHeading}><BarChart2 size={16} /> User Overview</h3>
+        <h3 className={styles.metricsHeading}><BarChart2 size={16} /> Users</h3>
         <div className={styles.metricsGrid}>
           {[
             { value: users.total,       label: 'Total users'            },
@@ -141,13 +141,13 @@ function MetricsTab({ refreshKey = 0 }) {
             { value: users.pending,     label: 'Pending confirmation',   color: users.pending > 0 ? 'orange' : undefined },
             { value: users.newThisWeek, label: 'New this week'           },
           ].map(({ value, label, color }) => (
-            <div key={label} className={`${styles.metricCard} ${color === 'orange' && value > 0 ? styles['metricCard--warn'] : ''}`}>
+            <div key={label} className={styles.metricCard}>
               <span className={`${styles.metricValue} ${color ? styles[`metricValue--${color}`] : ''}`}>{value}</span>
               <span className={styles.metricLabel}>{label}</span>
             </div>
           ))}
         </div>
-        <h3 className={`${styles.metricsHeading} ${styles['metricsHeading--mt']}`}><User size={16} /> By Role</h3>
+        <h3 className={`${styles.metricsHeading} ${styles['metricsHeading--mt']}`}><User size={16} /> By role</h3>
         <div className={styles.metricsGrid}>
           {[['user', 'Users'], ['evaluator', 'Evaluators'], ['admin', 'Admins']].map(([key, lbl]) => (
             <div key={key} className={styles.metricCard}>
@@ -416,6 +416,7 @@ function UsersTab({ onChanged }) {
       {!isLoading && !error && (
         <>
           <p className={styles.count}>{meta.total} user{meta.total !== 1 ? 's' : ''}</p>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Users">
           <table className={styles.userTable}>
             <thead>
               <tr>
@@ -498,6 +499,7 @@ function UsersTab({ onChanged }) {
               })}
             </tbody>
           </table>
+          </div>
           <Pagination meta={meta} totalPages={totalPages} onPage={p => fetchUsers(p, statusFilter)} />
         </>
       )}

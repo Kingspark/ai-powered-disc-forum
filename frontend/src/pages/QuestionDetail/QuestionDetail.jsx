@@ -419,7 +419,7 @@ export default function QuestionDetail() {
             </button>
             <span className={styles.answerCountPill} title="How many answers this question has">
               <MessageSquare size={14} />
-              {answers.length} Answers
+              {answers.length} {answers.length === 1 ? 'answer' : 'answers'}
             </span>
           </div>
         </section>
@@ -427,7 +427,7 @@ export default function QuestionDetail() {
         {showAnsweredBanner && (
           <div className={styles.answeredBanner} role="status">
             <Check size={16} />
-            <span>Your question has been answered — see the replies below.</span>
+            <span>Your question has an answer. See the replies below.</span>
             <button
               type="button"
               className={styles.answeredBannerClose}
@@ -441,18 +441,14 @@ export default function QuestionDetail() {
 
         <section className={styles.answersSection}>
           <h2 className={styles.sectionTitle}>
-            Community Answers ({answers.length})
+            Answers
           </h2>
 
           {answers.length === 0 ? (
             <div className={styles.emptyAnswers}>
-              <div className={styles.emptyIcon}>
-                <MessageSquare size={18} />
-              </div>
-              <h3>Be the first to help!</h3>
+              <h3>Be the first to help</h3>
               <p>
-                This question is waiting for an expert like you. Share your
-                knowledge and earn reputation points.
+                No one has answered yet. Share what you know.
               </p>
             </div>
           ) : (
@@ -613,7 +609,7 @@ export default function QuestionDetail() {
                 </div>
               )}
 
-              <div className={styles.editorShell}>
+              <div>
                 <MarkdownToolbar
                   textareaRef={textareaRef}
                   value={answerText}
@@ -642,8 +638,8 @@ export default function QuestionDetail() {
                     {isCheckingFit ? "Checking fit..." : "Check draft fit"}
                   </button>
                   <span className={styles.helperText}>
-                    Relevance only. Not grading correctness. You need at least
-                    20 characters.
+                    Checks relevance, not correctness. Write at least 20
+                    characters first.
                   </span>
                 </div>
                 <button
@@ -652,7 +648,7 @@ export default function QuestionDetail() {
                   onClick={handlePostAnswer}
                   disabled={isPosting}
                 >
-                  {isPosting ? "Posting..." : "Post Your Answer"}
+                  {isPosting ? "Posting..." : "Post your answer"}
                 </button>
               </div>
 
@@ -673,7 +669,7 @@ export default function QuestionDetail() {
       </div>
 
       <aside className={styles.sidebar}>
-        <h2 className={styles.sidebarTitle}>Related Questions</h2>
+        <h2 className={styles.sidebarTitle}>Related questions</h2>
         <div className={styles.relatedList}>
           {relatedQuestions.length === 0 ? (
             <div className={styles.relatedEmpty}>No related questions yet.</div>
@@ -687,9 +683,6 @@ export default function QuestionDetail() {
                 <p className={styles.relatedTitle}>{item.title}</p>
                 <div className={styles.relatedMeta}>
                   <span>{item.author?.firstName || item.firstName} {item.author?.lastName || item.lastName}</span>
-                  <span>
-                    {item.firstName} {item.lastName}
-                  </span>
                   <span>
                     {item.createdAt
                       ? new Date(item.createdAt).toLocaleString([], {

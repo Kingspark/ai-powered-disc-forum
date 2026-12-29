@@ -203,15 +203,15 @@ export default function Layout() {
   const getSubtitle = () => {
     const path = location.pathname;
     if (path === '/dashboard')
-      return 'Browse the feed, search by keyword, or run AI similarity search.';
+      return 'Read the latest, or search by word or by meaning.';
     if (path === '/my-questions')
-      return 'Questions you have posted. Open any thread to read replies or edit context.';
+      return 'Every question you have posted. Open one to read the replies.';
     if (path === '/questions/ask')
       return 'A clear title and reproducible steps get faster, more accurate answers.';
     if (path.startsWith('/questions/'))
-      return 'Read the thread, review related topics, and reply with markdown if you can help.';
+      return 'Read the thread, and reply if you can help.';
     if (path === '/rag-documents')
-      return 'Private PDF library: reader, semantic search, and AI answers with citations per document.';
+      return 'Your private PDFs: read them, search them by meaning, and ask questions with cited answers.';
     if (path === '/leaderboard')
       return 'Top contributors ranked by votes received this month and all time.';
     if (path.startsWith('/users/') && path.endsWith('/profile'))
@@ -262,32 +262,7 @@ export default function Layout() {
         </main>
 
         <footer className={styles.layout__footer}>
-          <div className={styles['layout__footer-content']}>
-            <div className={styles['layout__footer-branding']}>
-              <h4 className={styles['layout__footer-title']}>AI Enabled Discussion Forum</h4>
-              <p className={styles['layout__footer-tagline']}>
-                A practice space for technical Q&A, peer feedback, and
-                AI-assisted search, built for learners and mentors.
-              </p>
-              <p className={styles['layout__footer-copyright']}>
-                © 2026 AI Enabled Discussion Forum. For educational use.
-              </p>
-            </div>
-            <nav className={styles['layout__footer-nav']}>
-              <a href='#' className={styles['layout__footer-link']}>
-                About
-              </a>
-              <a href='#' className={styles['layout__footer-link']}>
-                Privacy
-              </a>
-              <a href='#' className={styles['layout__footer-link']}>
-                Terms
-              </a>
-              <a href='#' className={styles['layout__footer-link']}>
-                Contact
-              </a>
-            </nav>
-          </div>
+          © {new Date().getFullYear()} AI Enabled Discussion Forum. For educational use.
         </footer>
       </div>
 
