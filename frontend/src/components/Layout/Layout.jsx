@@ -262,7 +262,7 @@ export default function Layout() {
         </main>
 
         <footer className={styles.layout__footer}>
-          © {new Date().getFullYear()} AI Enabled Discussion Forum. For educational use.
+          © {new Date().getFullYear()} AI Powered Discussion Forum. For educational use.
         </footer>
       </div>
 

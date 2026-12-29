@@ -388,10 +388,10 @@ export default function Auth() {
           type="button"
           className={styles.auth__brand}
           onClick={() => navigate("/")}
-          aria-label="AI Enabled Discussion Forum, front page"
+          aria-label="AI Powered Discussion Forum, front page"
         >
           <BrandMark size={34} />
-          <span>AI Enabled Discussion Forum</span>
+          <span>AI Powered Discussion Forum</span>
         </button>
         <DotBubble className={styles.auth__dots} />
         <p className={styles.auth__tagline}>Learn together. Ask with context.</p>

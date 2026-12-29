@@ -54,10 +54,10 @@ export default function Landing() {
           type='button'
           className={styles.landing__brand}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label='AI Enabled Discussion Forum, back to top'
+          aria-label='AI Powered Discussion Forum, back to top'
         >
           <BrandMark size={34} />
-          <span>AI Enabled Discussion Forum</span>
+          <span>AI Powered Discussion Forum</span>
         </button>
 
         <nav className={styles.landing__nav} aria-label='Main'>
@@ -190,7 +190,7 @@ export default function Landing() {
       </main>
 
       <footer className={styles.landing__footer}>
-        <p>© {new Date().getFullYear()} AI Enabled Discussion Forum</p>
+        <p>© {new Date().getFullYear()} AI Powered Discussion Forum</p>
       </footer>
     </div>
   );

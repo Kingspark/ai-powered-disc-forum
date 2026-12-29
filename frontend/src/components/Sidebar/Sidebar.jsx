@@ -95,7 +95,7 @@ export default function Sidebar({ isOpen = false, onClose, collapsed = false, pi
             <BrandMark size={32} />
           </div>
           <div className={styles.sidebar__brandCopy}>
-            <p className={styles.sidebar__title}>AI Enabled Discussion Forum</p>
+            <p className={styles.sidebar__title}>AI Powered Discussion Forum</p>
           </div>
         </div>
       </div>

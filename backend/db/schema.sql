@@ -1,4 +1,4 @@
--- Database Schema for AI Enabled Discussion Forum
+-- Database Schema for AI Powered Discussion Forum
 -- Platform: MySQL 
 
 SET FOREIGN_KEY_CHECKS = 0;
